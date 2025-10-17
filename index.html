@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWIS - Web Inspection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="header">
+        <div class="logo">HAWIS</div>
+        <div class="metrics">
+            <span>Reel: <strong>12345</strong></span>
+            <span>Length: <strong>1500m</strong></span>
+            <span>Speed: <strong>200 m/min</strong></span>
+            <span>GSM: <strong>80</strong></span>
+        </div>
+        <div class="alarms">
+            <span class="alarm green">●</span>
+            <span class="alarm yellow">●</span>
+            <span class="alarm red">●</span>
+        </div>
+        <div class="mode">Inspection Mode: Auto</div>
+    </header>
+
+    <nav id="navigation">
+        <button class="nav-btn" data-action="start">▶ Start</button>
+        <button class="nav-btn" data-action="stop">■ Stop</button>
+        <button class="nav-btn" data-action="auto">Auto</button>
+        <button class="nav-btn" data-action="light">💡 Light</button>
+        <button class="nav-btn" data-action="expert">⚙ Expert</button>
+        <button class="nav-btn" data-action="settings">Settings</button>
+    </nav>
+
+    <main id="main-content">
+        <aside id="reel-list-panel">
+            <h3>Reel List</h3>
+            <div class="controls">
+                <button class="sort-btn">Sort</button>
+                <button class="filter-btn">Filter</button>
+            </div>
+            <table id="reel-table">
+                <thead>
+                    <tr>
+                        <th>Reel ID</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Length</th>
+                        <th>No of Defects</th>
+                        <th>Defects / Square Meter Area</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-highlight">
+                        <td>Reel001</td>
+                        <td>08:00:00</td>
+                        <td>10:30:00</td>
+                        <td>1500m</td>
+                        <td>25</td>
+                        <td>0.017</td>
+                    </tr>
+                    <tr>
+                        <td>Reel002</td>
+                        <td>10:45:00</td>
+                        <td>13:15:00</td>
+                        <td>1800m</td>
+                        <td>18</td>
+                        <td>0.010</td>
+                    </tr>
+                    <tr class="row-highlight">
+                        <td>Reel003</td>
+                        <td>13:30:00</td>
+                        <td>16:00:00</td>
+                        <td>1600m</td>
+                        <td>32</td>
+                        <td>0.020</td>
+                    </tr>
+                </tbody>
+            </table>
+        </aside>
+
+        <section id="defect-classification-panel">
+            <h3>Defect Classification</h3>
+            <div class="tabs">
+                <button class="tab active" data-type="BlockBlobs">BlockBlobs <span class="tag orange">Orange</span></button>
+                <button class="tab" data-type="BrightSpots">BrightSpots <span class="tag teal">Teal</span></button>
+                <button class="tab" data-type="EdgeDefect">Edge Defect <span class="tag magenta">Magenta</span></button>
+                <button class="tab" data-type="Other">Other <span class="tag green">Green</span></button>
+            </div>
+            <div class="defect-list">
+                <div class="defect-item" data-type="BlockBlobs">Defect 1: Block Blob at position 100m</div>
+                <div class="defect-item" data-type="BrightSpots">Defect 2: Bright Spot at position 200m</div>
+                <div class="defect-item" data-type="EdgeDefect">Defect 3: Edge Defect at position 300m</div>
+                <div class="defect-item" data-type="Other">Defect 4: Other at position 400m</div>
+                <div class="defect-item" data-type="BlockBlobs">Defect 5: Block Blob at position 500m</div>
+                <div class="defect-item" data-type="BrightSpots">Defect 6: Bright Spot at position 600m</div>
+                <div class="defect-item" data-type="EdgeDefect">Defect 7: Edge Defect at position 700m</div>
+                <div class="defect-item" data-type="Other">Defect 8: Other at position 800m</div>
+            </div>
+        </section>
+
+        <section id="camera-grid">
+            <h3>Live Camera Grid</h3>
+            <div class="beam-section">
+                <h4>Top Beam</h4>
+                <div class="grid">
+                    <div class="camera active" data-id="top1">
+                        <div class="camera-label">1</div>
+                    </div>
+                    <div class="camera inactive" data-id="top2">
+                        <div class="camera-label">2</div>
+                    </div>
+                    <div class="camera active" data-id="top3">
+                        <div class="camera-label">3</div>
+                    </div>
+                    <div class="camera inactive" data-id="top4">
+                        <div class="camera-label">4</div>
+                    </div>
+                    <div class="camera active" data-id="top5">
+                        <div class="camera-label">5</div>
+                    </div>
+                    <div class="camera inactive" data-id="top6">
+                        <div class="camera-label">6</div>
+                    </div>
+                    <div class="camera active" data-id="top7">
+                        <div class="camera-label">7</div>
+                    </div>
+                    <div class="camera inactive" data-id="top8">
+                        <div class="camera-label">8</div>
+                    </div>
+                    <div class="camera active" data-id="top9">
+                        <div class="camera-label">9</div>
+                    </div>
+                    <div class="camera inactive" data-id="top10">
+                        <div class="camera-label">10</div>
+                    </div>
+                </div>
+            </div>
+            <div class="beam-section">
+                <h4>Bottom Beam</h4>
+                <div class="grid">
+                    <div class="camera active" data-id="bottom1">
+                        <div class="camera-label">1</div>
+                    </div>
+                    <div class="camera inactive" data-id="bottom2">
+                        <div class="camera-label">2</div>
+                    </div>
+                    <div class="camera active" data-id="bottom3">
+                        <div class="camera-label">3</div>
+                    </div>
+                    <div class="camera inactive" data-id="bottom4">
+                        <div class="camera-label">4</div>
+                    </div>
+                    <div class="camera active" data-id="bottom5">
+                        <div class="camera-label">5</div>
+                    </div>
+                    <div class="camera inactive" data-id="bottom6">
+                        <div class="camera-label">6</div>
+                    </div>
+                    <div class="camera active" data-id="bottom7">
+                        <div class="camera-label">7</div>
+                    </div>
+                    <div class="camera inactive" data-id="bottom8">
+                        <div class="camera-label">8</div>
+                    </div>
+                    <div class="camera active" data-id="bottom9">
+                        <div class="camera-label">9</div>
+                    </div>
+                    <div class="camera inactive" data-id="bottom10">
+                        <div class="camera-label">10</div>
+                    </div>
+                </div>
+            </div>
+            <div class="beam-section">
+                <h4>Transmission Beam</h4>
+                <div class="grid">
+                    <div class="camera active" data-id="trans1">
+                        <div class="camera-label">1</div>
+                    </div>
+                    <div class="camera inactive" data-id="trans2">
+                        <div class="camera-label">2</div>
+                    </div>
+                    <div class="camera active" data-id="trans3">
+                        <div class="camera-label">3</div>
+                    </div>
+                    <div class="camera inactive" data-id="trans4">
+                        <div class="camera-label">4</div>
+                    </div>
+                    <div class="camera active" data-id="trans5">
+                        <div class="camera-label">5</div>
+                    </div>
+                    <div class="camera inactive" data-id="trans6">
+                        <div class="camera-label">6</div>
+                    </div>
+                    <div class="camera active" data-id="trans7">
+                        <div class="camera-label">7</div>
+                    </div>
+                    <div class="camera inactive" data-id="trans8">
+                        <div class="camera-label">8</div>
+                    </div>
+                    <div class="camera active" data-id="trans9">
+                        <div class="camera-label">9</div>
+                    </div>
+                    <div class="camera inactive" data-id="trans10">
+                        <div class="camera-label">10</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="defect-image-panel">
+            <h3>Defect Image & Details</h3>
+            <div class="image-container">
+                <img id="defect-image" src="../../Technical Literature/WIS/sample Pictures/Screenshot 2025-10-16 143345.png" alt="Defect Image" style="max-width: 100%; height: auto; border: 1px solid #ccc;">
+                <div class="overlay severity-low"></div>
+            </div>
+            <div class="defect-details">
+                <p><strong>Classification:</strong> <span id="defect-class">BlockBlobs</span></p>
+                <p><strong>Length:</strong> <span id="defect-length">50mm</span></p>
+                <p><strong>Width:</strong> <span id="defect-width">30mm</span></p>
+                <p><strong>Area:</strong> <span id="defect-area">1500 mm²</span></p>
+                <p><strong>Darkness %:</strong> <span id="defect-darkness">75%</span></p>
+                <p><strong>Whiteness %:</strong> <span id="defect-whiteness">25%</span></p>
+                <p><strong>Timestamp:</strong> <span id="defect-timestamp">2023-10-01 12:00:00</span></p>
+            </div>
+            <div class="zoom-controls">
+                <button id="zoom-in">+</button>
+                <button id="zoom-out">-</button>
+                <button id="stretch">Stretch</button>
+                <button id="3d-toggle">3D/Emboss</button>
+            </div>
+        </section>
+
+        <section id="reel-map">
+            <h3>Reel Map Visualization</h3>
+            <div class="map-container">
+                <div id="hawi-id">HWIS ID: <span id="hawi-id-value">HWIS-001</span></div>
+                <svg id="reel-svg" width="800" height="350">
+                    <!-- Top Beam Scatter Plot in Rectangle -->
+                    <g transform="translate(0, 20)">
+                        <text x="0" y="-5" font-size="12" font-weight="bold">Top</text>
+                        <!-- Vertical rectangle for beam -->
+                        <rect x="0" y="0" width="200" height="250" fill="none" stroke="black" stroke-width="1"/>
+                        <!-- Y-axis labels (length) -->
+                        <text x="-15" y="15" font-size="10">0m</text>
+                        <text x="-15" y="65" font-size="10">1000m</text>
+                        <text x="-15" y="115" font-size="10">2000m</text>
+                        <text x="-15" y="165" font-size="10">3000m</text>
+                        <text x="-15" y="215" font-size="10">4000m</text>
+                        <!-- Sample scatter points (defects) inside rectangle -->
+                        <!-- Shared defects in all beams -->
+                        <circle cx="50" cy="30" r="6" fill="#FFB74D"/> <!-- BlockBlobs -->
+                        <circle cx="150" cy="80" r="6" fill="#4DB6AC"/> <!-- BrightSpots -->
+                        <!-- Defects only in Top -->
+                        <circle cx="20" cy="50" r="6" fill="#BA68C8"/> <!-- EdgeDefect -->
+                        <circle cx="100" cy="120" r="6" fill="#81C784"/> <!-- Other -->
+                        <circle cx="180" cy="180" r="6" fill="#FFB74D"/>
+                        <circle cx="80" cy="220" r="6" fill="#4DB6AC"/>
+                        <!-- More dirts -->
+                        <circle cx="30" cy="100" r="6" fill="#BA68C8"/>
+                        <circle cx="160" cy="150" r="6" fill="#81C784"/>
+                        <circle cx="70" cy="200" r="6" fill="#FFB74D"/>
+                    </g>
+                    <!-- Bottom Beam Scatter Plot in Rectangle -->
+                    <g transform="translate(200, 20)">
+                        <text x="0" y="-5" font-size="12" font-weight="bold">Bottom</text>
+                        <!-- Vertical rectangle for beam -->
+                        <rect x="0" y="0" width="200" height="250" fill="none" stroke="black" stroke-width="1"/>
+                        <!-- Y-axis labels -->
+                        <text x="-15" y="15" font-size="10">0m</text>
+                        <text x="-15" y="65" font-size="10">1000m</text>
+                        <text x="-15" y="115" font-size="10">2000m</text>
+                        <text x="-15" y="165" font-size="10">3000m</text>
+                        <text x="-15" y="215" font-size="10">4000m</text>
+                        <!-- Sample scatter points -->
+                        <!-- Shared defects in all beams -->
+                        <circle cx="50" cy="30" r="6" fill="#FFB74D"/>
+                        <circle cx="150" cy="80" r="6" fill="#4DB6AC"/>
+                        <!-- Defects only in Bottom -->
+                        <circle cx="20" cy="60" r="6" fill="#BA68C8"/>
+                        <circle cx="100" cy="130" r="6" fill="#81C784"/>
+                        <circle cx="180" cy="190" r="6" fill="#FFB74D"/>
+                        <circle cx="80" cy="230" r="6" fill="#4DB6AC"/>
+                        <!-- More dirts -->
+                        <circle cx="30" cy="110" r="6" fill="#BA68C8"/>
+                        <circle cx="160" cy="160" r="6" fill="#81C784"/>
+                        <circle cx="70" cy="210" r="6" fill="#FFB74D"/>
+                        <circle cx="120" cy="40" r="6" fill="#4DB6AC"/>
+                    </g>
+                    <!-- Transmission Beam Scatter Plot in Rectangle -->
+                    <g transform="translate(400, 20)">
+                        <text x="0" y="-5" font-size="12" font-weight="bold">Transmission</text>
+                        <!-- Vertical rectangle for beam -->
+                        <rect x="0" y="0" width="200" height="250" fill="none" stroke="black" stroke-width="1"/>
+                        <!-- Y-axis labels -->
+                        <text x="-15" y="15" font-size="10">0m</text>
+                        <text x="-15" y="65" font-size="10">1000m</text>
+                        <text x="-15" y="115" font-size="10">2000m</text>
+                        <text x="-15" y="165" font-size="10">3000m</text>
+                        <text x="-15" y="215" font-size="10">4000m</text>
+                        <!-- Sample scatter points -->
+                        <!-- Shared defects in all beams -->
+                        <circle cx="50" cy="30" r="6" fill="#FFB74D"/>
+                        <circle cx="150" cy="80" r="6" fill="#4DB6AC"/>
+                        <!-- Defects only in Transmission -->
+                        <circle cx="20" cy="70" r="6" fill="#BA68C8"/>
+                        <circle cx="100" cy="140" r="6" fill="#81C784"/>
+                        <circle cx="180" cy="200" r="6" fill="#FFB74D"/>
+                        <circle cx="80" cy="240" r="6" fill="#4DB6AC"/>
+                        <!-- More dirts -->
+                        <circle cx="30" cy="120" r="6" fill="#BA68C8"/>
+                        <circle cx="160" cy="170" r="6" fill="#81C784"/>
+                        <circle cx="70" cy="220" r="6" fill="#FFB74D"/>
+                        <circle cx="120" cy="50" r="6" fill="#4DB6AC"/>
+                        <circle cx="90" cy="90" r="6" fill="#BA68C8"/>
+                        <circle cx="10" cy="180" r="6" fill="#81C784"/>
+                    </g>
+                    <!-- Bottom labels -->
+                    <text x="200" y="320" font-size="10">Part Det Only</text>
+                    <text x="400" y="320" font-size="10">Label Det Only</text>
+                    <text x="600" y="320" font-size="10">Table</text>
+                    <text x="400" y="340" font-size="10" font-weight="bold">Period: 6397mm</text>
+                </svg>
+            </div>
+        </section>
+
+        <section id="defect-table">
+            <h3>Defect Table/Description</h3>
+            <p><strong>Selected Reel:</strong> <span id="selected-reel">12345</span></p>
+            <div class="table-controls">
+                <button id="print-selected">Print Selected Defects</button>
+                <button id="clear-filters">Clear Filters</button>
+            </div>
+            <div class="filter-controls">
+                <div class="filter-row">
+                    <label>ID:</label>
+                    <select class="filter-op" data-column="0">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="0" placeholder="Value">
+                </div>
+                <div class="filter-row">
+                    <label>Type:</label>
+                    <select class="filter-type">
+                        <option value="">All</option>
+                        <option value="BlockBlobs">BlockBlobs</option>
+                        <option value="BrightSpots">BrightSpots</option>
+                        <option value="EdgeDefect">EdgeDefect</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="filter-row">
+                    <label>Position:</label>
+                    <select class="filter-op" data-column="2">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="2" placeholder="Value (m)">
+                </div>
+                <div class="filter-row">
+                    <label>CD Width:</label>
+                    <select class="filter-op" data-column="3">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="3" placeholder="Value (mm)">
+                </div>
+                <div class="filter-row">
+                    <label>Length:</label>
+                    <select class="filter-op" data-column="4">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="4" placeholder="Value (mm)">
+                </div>
+                <div class="filter-row">
+                    <label>Width:</label>
+                    <select class="filter-op" data-column="5">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="5" placeholder="Value (mm)">
+                </div>
+                <div class="filter-row">
+                    <label>Area:</label>
+                    <select class="filter-op" data-column="6">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="6" placeholder="Value (mm²)">
+                </div>
+                <div class="filter-row">
+                    <label>Darkness:</label>
+                    <select class="filter-op" data-column="7">
+                        <option value="">--</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <input type="number" class="filter-val" data-column="7" placeholder="Value (%)">
+                </div>
+            </div>
+            <table id="defect-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="select-all"></th>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Position (Length)</th>
+                        <th>CD Width (mm)</th>
+                        <th onclick="sortTable(4)">Length (mm)</th>
+                        <th onclick="sortTable(5)">Width (mm)</th>
+                        <th onclick="sortTable(6)">Area (mm²)</th>
+                        <th onclick="sortTable(7)">Darkness %</th>
+                        <th onclick="sortTable(8)">Whiteness %</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="defect-blockblobs">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>1</td>
+                        <td>BlockBlobs</td>
+                        <td>100m</td>
+                        <td>1500</td>
+                        <td>45</td>
+                        <td>30</td>
+                        <td>1350</td>
+                        <td>75</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-brightspots">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>2</td>
+                        <td>BrightSpots</td>
+                        <td>150m</td>
+                        <td>1600</td>
+                        <td>20</td>
+                        <td>15</td>
+                        <td>300</td>
+                        <td>20</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-edgedefect">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>3</td>
+                        <td>EdgeDefect</td>
+                        <td>250m</td>
+                        <td>1550</td>
+                        <td>60</td>
+                        <td>10</td>
+                        <td>600</td>
+                        <td>85</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-other">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>4</td>
+                        <td>Other</td>
+                        <td>300m</td>
+                        <td>1450</td>
+                        <td>35</td>
+                        <td>25</td>
+                        <td>875</td>
+                        <td>60</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-blockblobs">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>5</td>
+                        <td>BlockBlobs</td>
+                        <td>400m</td>
+                        <td>1520</td>
+                        <td>50</td>
+                        <td>40</td>
+                        <td>2000</td>
+                        <td>90</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-brightspots">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>6</td>
+                        <td>BrightSpots</td>
+                        <td>500m</td>
+                        <td>1580</td>
+                        <td>15</td>
+                        <td>20</td>
+                        <td>300</td>
+                        <td>15</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-edgedefect">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>7</td>
+                        <td>EdgeDefect</td>
+                        <td>650m</td>
+                        <td>1470</td>
+                        <td>70</td>
+                        <td>12</td>
+                        <td>840</td>
+                        <td>80</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-other">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>8</td>
+                        <td>Other</td>
+                        <td>800m</td>
+                        <td>1530</td>
+                        <td>25</td>
+                        <td>35</td>
+                        <td>875</td>
+                        <td>50</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-blockblobs">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>9</td>
+                        <td>BlockBlobs</td>
+                        <td>900m</td>
+                        <td>1490</td>
+                        <td>55</td>
+                        <td>28</td>
+                        <td>1540</td>
+                        <td>70</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                    <tr class="defect-brightspots">
+                        <td><input type="checkbox" class="defect-checkbox"></td>
+                        <td>10</td>
+                        <td>BrightSpots</td>
+                        <td>1000m</td>
+                        <td>1560</td>
+                        <td>18</td>
+                        <td>22</td>
+                        <td>396</td>
+                        <td>25</td>
+                        <td><button class="expand-btn">Expand</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <button class="footer-btn">Export</button>
+        <button class="footer-btn">Save</button>
+        <button class="footer-btn">Autoscale</button>
+        <button class="footer-btn">Advanced View</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

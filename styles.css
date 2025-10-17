@@ -1,0 +1,470 @@
+/* HAWIS UI Styles */
+
+/* Color Palette */
+:root {
+    --primary-blue: #1976D2;
+    --primary-green: #43A047;
+    --primary-amber: #FFB300;
+    --primary-red: #E53935;
+    --secondary-purple: #8E24AA;
+    --secondary-cyan: #00ACC1;
+    --secondary-orange: #F4511E;
+    --secondary-indigo: #3949AB;
+    --bg-soft-gray: #F5F5F5;
+    --bg-charcoal: #212121;
+    --bg-white: #FFFFFF;
+    --highlight-light-blue: #E3F2FD;
+    --highlight-light-gray: #F0F0F0;
+    --defect-orange: #FFB74D;
+    --defect-teal: #4DB6AC;
+    --defect-magenta: #BA68C8;
+    --defect-green: #81C784;
+}
+
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-soft-gray);
+    color: var(--bg-charcoal);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    font-size: 12px;
+}
+
+/* Header */
+#header {
+    background: linear-gradient(to right, var(--primary-blue), var(--secondary-indigo));
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.metrics span {
+    margin: 0 10px;
+}
+
+.alarms .alarm {
+    font-size: 20px;
+    margin: 0 5px;
+}
+
+.alarm.green { color: var(--primary-green); }
+.alarm.yellow { color: var(--primary-amber); }
+.alarm.red { color: var(--primary-red); }
+
+.mode {
+    font-weight: bold;
+}
+
+/* Navigation */
+#navigation {
+    background-color: var(--bg-white);
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.nav-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.nav-btn:hover {
+    background-color: var(--secondary-indigo);
+}
+
+/* Main Content */
+#main-content {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 5px;
+    padding: 5px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Reel List Panel */
+#reel-list-panel {
+    grid-column: 1;
+    grid-row: 1;
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#reel-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#reel-table th, #reel-table td {
+    padding: 6px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.row-highlight {
+    background-color: var(--highlight-light-blue);
+}
+
+.pin-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Defect Classification Panel */
+#defect-classification-panel {
+    grid-column: 1;
+    grid-row: 3 / 5;
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 300px;
+    overflow-y: auto;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.tab {
+    background-color: var(--bg-soft-gray);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.tab.active {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.tag.orange { background-color: var(--defect-orange); }
+.tag.teal { background-color: var(--defect-teal); }
+.tag.magenta { background-color: var(--defect-magenta); }
+.tag.green { background-color: var(--defect-green); }
+
+.defect-item {
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background-color: var(--highlight-light-gray);
+    text-align: center;
+    font-size: 12px;
+}
+
+.defect-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Camera Grid */
+#camera-grid {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow-y: auto;
+}
+
+.beam-section {
+    margin-bottom: 10px;
+}
+
+.beam-section h4 {
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 1px;
+}
+
+.camera {
+    padding: 3px;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+    font-size: 8px;
+}
+
+.camera.active {
+    background: linear-gradient(to bottom, var(--primary-green), #A5D6A7);
+}
+
+.camera.inactive {
+    background-color: #BDBDBD;
+}
+
+.camera:hover {
+    transform: scale(1.05);
+}
+
+
+/* Defect Image Panel */
+#defect-image-panel {
+    grid-column: 1;
+    grid-row: 2;
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.defect-details {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.defect-details p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.image-container {
+    position: relative;
+    text-align: center;
+}
+
+#defect-image {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, yellow, red);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.zoom-controls {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.zoom-controls button {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Reel Map */
+#reel-map {
+    grid-column: 2;
+    grid-row: 2 / 5;
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.map-container {
+    text-align: center;
+}
+
+#hawi-id {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--primary-blue);
+}
+
+/* Defect Table */
+#defect-table {
+    grid-column: 3;
+    grid-row: 1 / 5;
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#defect-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#defect-table th, #defect-table td {
+    padding: 6px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.new-defect {
+    background-color: var(--defect-orange);
+}
+
+.cleared-defect {
+    background-color: var(--defect-green);
+}
+
+.defect-blockblobs {
+    border-left: 4px solid var(--defect-orange);
+}
+
+.defect-brightspots {
+    border-left: 4px solid var(--defect-teal);
+}
+
+.defect-edgedefect {
+    border-left: 4px solid var(--defect-magenta);
+}
+
+.defect-other {
+    border-left: 4px solid var(--defect-green);
+}
+
+.expand-btn {
+    background: none;
+    border: none;
+    color: var(--primary-blue);
+    cursor: pointer;
+}
+
+th[onclick] {
+    cursor: pointer;
+    user-select: none;
+}
+
+th[onclick]:hover {
+    background-color: var(--highlight-light-blue);
+}
+
+/* Filter Controls */
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: var(--bg-soft-gray);
+    border-radius: 4px;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.filter-row label {
+    font-weight: bold;
+    font-size: 12px;
+    min-width: 60px;
+}
+
+.filter-row select, .filter-row input {
+    padding: 2px 4px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Footer */
+#footer {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-btn {
+    background-color: var(--secondary-cyan);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.footer-btn:hover {
+    background-color: var(--primary-green);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    #main-content {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto auto auto auto;
+    }
+    #reel-list-panel { grid-column: 1; grid-row: 1; }
+    #defect-image-panel { grid-column: 1; grid-row: 2; }
+    #defect-classification-panel { grid-column: 1; grid-row: 3 / 5; }
+    #camera-grid { grid-column: 2; grid-row: 1 / 3; }
+    #reel-map { grid-column: 2; grid-row: 3; }
+    #defect-table { grid-column: 2; grid-row: 4 / 6; }
+}
+
+@media (max-width: 768px) {
+    #main-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    #header, #navigation, #footer {
+        flex-direction: column;
+        align-items: center;
+    }
+    .tabs {
+        flex-direction: column;
+    }
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
